@@ -1,6 +1,7 @@
 import type { Metadata, Viewport } from "next";
 import { Overpass } from "next/font/google";
 import { and, count, eq } from "drizzle-orm";
+import { Analytics } from "@vercel/analytics/next";
 import { db, schema } from "@/db";
 import { getViewer } from "@/lib/session";
 import { isDemoMode } from "@/lib/tmdb";
@@ -83,6 +84,7 @@ export default async function RootLayout({ children }: LayoutProps<"/">) {
         <SiteFooter />
         {/* After the page content on purpose: its layout effect must run after Next's own scroll handling. */}
         <ScrollReset />
+        <Analytics />
       </body>
     </html>
   );
