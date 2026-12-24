@@ -86,7 +86,7 @@ export default async function RootLayout({ children }: LayoutProps<"/">) {
         {/* After the page content on purpose: its layout effect must run after Next's own scroll handling. */}
         <ScrollReset />
         <Analytics />
-        <Script src="https://analytics-hub-ashen.vercel.app/t.js" data-site="omnilist" data-live-only="true" />
+        <Script src="https://sheepfold.vercel.app/t.js" data-site="omnilist" data-live-only="true" />
       </body>
     </html>
   );
