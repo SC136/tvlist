@@ -1,4 +1,5 @@
 import type { Metadata, Viewport } from "next";
+import Script from "next/script";
 import { Overpass } from "next/font/google";
 import { and, count, eq } from "drizzle-orm";
 import { Analytics } from "@vercel/analytics/next";
@@ -85,6 +86,7 @@ export default async function RootLayout({ children }: LayoutProps<"/">) {
         {/* After the page content on purpose: its layout effect must run after Next's own scroll handling. */}
         <ScrollReset />
         <Analytics />
+        <Script src="https://analytics-hub-ashen.vercel.app/t.js" data-site="omnilist" data-live-only="true" />
       </body>
     </html>
   );
